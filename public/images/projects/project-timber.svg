@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 760" width="640" height="760">
+  <rect width="640" height="760" fill="#EAE3D6" />
+
+  <!-- Top Titles -->
+  <text x="60" y="115" font-family="'Roboto', 'Helvetica Neue', Arial, sans-serif" font-size="52" font-weight="900" fill="#151515" letter-spacing="-1">Timber</text>
+  <text x="60" y="170" font-family="'Roboto', 'Helvetica Neue', Arial, sans-serif" font-size="52" font-weight="900" fill="#151515" letter-spacing="-1">palette.</text>
+  <text x="580" y="90" font-family="'Roboto', sans-serif" font-size="12" font-weight="700" fill="#7A7468" text-anchor="end" letter-spacing="2">PACKAGING 01</text>
+
+  <!-- 5 Rounded Material Swatches matching screenshot -->
+  <g transform="translate(60, 240)">
+    <!-- Swatch 1: OAK 01 -->
+    <rect x="0" y="0" width="520" height="72" rx="14" fill="#6E4B33" />
+    <text x="24" y="44" font-family="'Roboto', sans-serif" font-size="14" font-weight="800" fill="#E8D7CA" letter-spacing="2">OAK 01</text>
+    <text x="496" y="44" font-family="'Roboto', sans-serif" font-size="11" font-weight="600" fill="#E8D7CA" text-anchor="end" opacity="0.6">GRAIN 24</text>
+
+    <!-- Swatch 2: WALNUT 02 -->
+    <rect x="0" y="86" width="520" height="72" rx="14" fill="#A8774F" />
+    <text x="24" y="130" font-family="'Roboto', sans-serif" font-size="14" font-weight="800" fill="#FFFFFF" letter-spacing="2">WALNUT 02</text>
+    <text x="496" y="130" font-family="'Roboto', sans-serif" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="end" opacity="0.6">MATTE</text>
+
+    <!-- Swatch 3: MAPLE 03 -->
+    <rect x="0" y="172" width="520" height="72" rx="14" fill="#D3BA9E" />
+    <text x="24" y="216" font-family="'Roboto', sans-serif" font-size="14" font-weight="800" fill="#3D3023" letter-spacing="2">MAPLE 03</text>
+    <text x="496" y="216" font-family="'Roboto', sans-serif" font-size="11" font-weight="600" fill="#3D3023" text-anchor="end" opacity="0.6">LIGHT</text>
+
+    <!-- Swatch 4: TERRA 04 (Orange Accent) -->
+    <rect x="0" y="258" width="520" height="72" rx="14" fill="#FF5C35" />
+    <text x="24" y="302" font-family="'Roboto', sans-serif" font-size="14" font-weight="800" fill="#FFFFFF" letter-spacing="2">TERRA 04</text>
+    <text x="496" y="302" font-family="'Roboto', sans-serif" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="end" opacity="0.8">STAIN</text>
+
+    <!-- Swatch 5: CHARCOAL 05 -->
+    <rect x="0" y="344" width="520" height="72" rx="14" fill="#181818" />
+    <text x="24" y="388" font-family="'Roboto', sans-serif" font-size="14" font-weight="800" fill="#E0DCD4" letter-spacing="2">CHARCOAL 05</text>
+    <text x="496" y="388" font-family="'Roboto', sans-serif" font-size="11" font-weight="600" fill="#E0DCD4" text-anchor="end" opacity="0.6">BURNT</text>
+  </g>
+</svg>

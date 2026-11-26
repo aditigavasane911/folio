@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 760" width="640" height="760">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stopColor="#121214" />
+      <stop offset="42%" stopColor="#1E1614" />
+      <stop offset="70%" stopColor="#C93B14" />
+      <stop offset="100%" stopColor="#FF4A1C" />
+    </linearGradient>
+    <radialGradient id="sunGrad" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stopColor="#FFC8B0" />
+      <stop offset="35%" stopColor="#FF7A4D" />
+      <stop offset="75%" stopColor="#E03308" />
+      <stop offset="100%" stopColor="#9C1E00" />
+    </radialGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="18" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background Gradient -->
+  <rect width="640" height="760" fill="url(#bgGrad)" />
+
+  <!-- Top Titles -->
+  <text x="320" y="115" font-family="'Roboto', 'Helvetica Neue', Arial, sans-serif" font-size="52" font-weight="900" fill="#FFFFFF" text-anchor="middle" letter-spacing="8">HORIZON</text>
+  <text x="320" y="152" font-family="'Roboto', sans-serif" font-size="14" font-weight="600" fill="rgba(255,255,255,0.7)" text-anchor="middle" letter-spacing="4">EDGE — CAMPAIGN 06</text>
+
+  <!-- Central Glowing 3D Sun / Orb -->
+  <g transform="translate(320, 360)">
+    <!-- Soft atmospheric glow behind sun -->
+    <ellipse cx="0" cy="15" rx="190" ry="150" fill="#FF5C35" opacity="0.35" filter="url(#glow)" />
+    <!-- Glowing 3D shaded sphere -->
+    <circle cx="0" cy="20" r="145" fill="url(#sunGrad)" />
+  </g>
+
+  <!-- Horizon Line -->
+  <line x1="60" y1="520" x2="580" y2="520" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" />
+
+  <!-- Bottom Tagline -->
+  <text x="320" y="700" font-family="'Roboto', sans-serif" font-size="13" font-weight="700" fill="rgba(255,255,255,0.75)" text-anchor="middle" letter-spacing="5">EVERY EDGE IS A NEW START</text>
+</svg>

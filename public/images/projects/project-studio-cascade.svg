@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 760" width="640" height="760">
+  <rect width="640" height="760" fill="#141414" />
+  
+  <!-- Stacked Cascade Typography matching screenshot -->
+  <g transform="translate(60, 160)">
+    <!-- Main top title -->
+    <text x="0" y="50" font-family="'Impact', 'Roboto', 'Arial Black', sans-serif" font-size="80" font-weight="900" fill="#FF5C35" letter-spacing="-1">STUDIO</text>
+    
+    <!-- Repeated stacked CASCADE -->
+    <text x="0" y="140" font-family="'Impact', 'Roboto', 'Arial Black', sans-serif" font-size="80" font-weight="900" fill="#FF5C35" letter-spacing="-1">CASCADE</text>
+    <text x="0" y="225" font-family="'Impact', 'Roboto', 'Arial Black', sans-serif" font-size="80" font-weight="900" fill="#FF5C35" opacity="0.65" letter-spacing="-1">CASCADE</text>
+    <text x="0" y="310" font-family="'Impact', 'Roboto', 'Arial Black', sans-serif" font-size="80" font-weight="900" fill="#FF5C35" opacity="0.35" letter-spacing="-1">CASCADE</text>
+    <text x="0" y="395" font-family="'Impact', 'Roboto', 'Arial Black', sans-serif" font-size="80" font-weight="900" fill="#FF5C35" opacity="0.15" letter-spacing="-1">CASCADE</text>
+  </g>
+
+  <!-- Bottom Details -->
+  <g transform="translate(60, 640)">
+    <line x1="0" y1="0" x2="520" y2="0" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+    <text x="0" y="40" font-family="'Roboto', sans-serif" font-size="12" font-weight="700" fill="rgba(255,255,255,0.6)" letter-spacing="3">EDITORIAL &amp; SPATIAL MONOGRAPH</text>
+    <text x="520" y="40" font-family="'Roboto', sans-serif" font-size="12" font-weight="700" fill="#FF5C35" text-anchor="end" letter-spacing="2">2026</text>
+  </g>
+</svg>
