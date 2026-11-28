@@ -13,6 +13,7 @@ import Footer from './components/Footer';
 import ProjectModal from './components/ProjectModal';
 import CertificatePage from './components/CertificatePage';
 import ProjectPage from './components/ProjectPage';
+import BottomLiquidGlass from './components/BottomLiquidGlass';
 import { siteData } from './data/siteData';
 
 const CERT_HASH_PREFIX = '#/certificate/';
@@ -204,6 +205,9 @@ export default function App() {
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
       />
+
+      {/* Ambient Bottom Viewport Liquid Glassmorphism Overlay */}
+      <BottomLiquidGlass />
     </div>
   );
 }

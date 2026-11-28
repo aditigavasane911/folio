@@ -1,5 +1,12 @@
-import React, { useState, useRef, useMemo } from 'react';
-import { ArrowUpRight, ArrowDown, ArrowUp } from 'lucide-react';
+import React, { useMemo, useRef, useState } from 'react';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring
+} from 'framer-motion';
+import { ArrowDown, ArrowUp, ArrowUpRight } from 'lucide-react';
 
 // Laurel Wreath SVG Icon matching the Framer award badge in the recording
 function LaurelWreath({ text = 'CERTIFIED', color = '#FF6036' }) {
@@ -41,12 +48,25 @@ function LaurelWreath({ text = 'CERTIFIED', color = '#FF6036' }) {
   );
 }
 
+const CARD_WIDTH = 310;
+const CARD_HEIGHT = 316;
+const CARD_EASE = [0.22, 1, 0.36, 1];
+
 export default function AwardsSection({ awards = [], onSelectAward }) {
   const [hoveredIndex, setHoveredIndex] = useState(null);
-  const [popupTop, setPopupTop] = useState(0);
-  const [popupLeft, setPopupLeft] = useState(null);
+  const [lastPreviewAward, setLastPreviewAward] = useState(null);
   const [sortOrder, setSortOrder] = useState('desc'); // 'desc' = newest first, 'asc' = oldest first
   const tableRef = useRef(null);
+  const wasActiveRef = useRef(false);
+  const prefersReducedMotion = useReducedMotion();
+
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const springConfig = prefersReducedMotion
+    ? { stiffness: 1000, damping: 100, mass: 0.1 }
+    : { stiffness: 280, damping: 30, mass: 0.55 };
+  const cardX = useSpring(rawX, springConfig);
+  const cardY = useSpring(rawY, springConfig);
 
   const awardList = useMemo(() => {
     const base = Array.isArray(awards) ? [...awards] : [];
@@ -60,43 +80,64 @@ export default function AwardsSection({ awards = [], onSelectAward }) {
   }, [awards, sortOrder]);
 
   const activeAward = hoveredIndex !== null ? awardList[hoveredIndex] : null;
+  const previewAward = activeAward || lastPreviewAward;
 
-  const updatePopupPosition = (e, rowEl) => {
-    if (!tableRef.current || !rowEl) return;
+  const movePreviewToCoords = (clientX, clientY, immediate = false) => {
+    if (!tableRef.current) return;
     const tableRect = tableRef.current.getBoundingClientRect();
-    const rowRect = rowEl.getBoundingClientRect();
-    const cardWidth = 310;
-    const cardHeight = 320;
-    const maxTop = Math.max(10, tableRect.height - cardHeight);
-    const offsetTop = rowRect.top - tableRect.top + (rowRect.height / 2) - (cardHeight / 2);
-    setPopupTop(Math.min(maxTop, Math.max(10, offsetTop)));
+    const maxLeft = Math.max(16, tableRect.width - CARD_WIDTH - 16);
+    const maxTop = Math.max(-16, tableRect.height - CARD_HEIGHT + 16);
 
-    if (typeof e?.clientX === 'number') {
-      const relX = e.clientX - tableRect.left + 32;
-      const minLeft = Math.min(260, Math.max(16, tableRect.width * 0.25));
-      const maxLeft = Math.max(minLeft, tableRect.width - cardWidth - 16);
-      setPopupLeft(Math.min(maxLeft, Math.max(minLeft, relX)));
+    const targetX = Math.min(maxLeft, Math.max(16, clientX - tableRect.left + 26));
+    const targetY = Math.min(maxTop, Math.max(-16, clientY - tableRect.top - CARD_HEIGHT / 2));
+
+    if (immediate || prefersReducedMotion) {
+      rawX.jump(targetX);
+      rawY.jump(targetY);
+    } else {
+      rawX.set(targetX);
+      rawY.set(targetY);
     }
   };
 
-  const handleRowMouseEnter = (index, e) => {
+  const handleRowActivate = (index, item, e) => {
+    const isFreshOpen = !wasActiveRef.current;
+    wasActiveRef.current = true;
     setHoveredIndex(index);
-    updatePopupPosition(e, e.currentTarget);
+    if (item) setLastPreviewAward(item);
+
+    if (typeof e?.clientX === 'number' && typeof e?.clientY === 'number' && e.clientX !== 0) {
+      movePreviewToCoords(e.clientX, e.clientY, isFreshOpen);
+    } else if (e?.currentTarget && tableRef.current) {
+      const tableRect = tableRef.current.getBoundingClientRect();
+      const rowRect = e.currentTarget.getBoundingClientRect();
+      movePreviewToCoords(
+        tableRect.left + tableRect.width * 0.62,
+        rowRect.top + rowRect.height / 2,
+        isFreshOpen
+      );
+    }
   };
 
-  const handleRowMouseMove = (index, e) => {
-    if (hoveredIndex !== index) setHoveredIndex(index);
-    updatePopupPosition(e, e.currentTarget);
+  const handleRowMouseMove = (index, item, e) => {
+    if (hoveredIndex !== index) {
+      setHoveredIndex(index);
+      if (item) setLastPreviewAward(item);
+    }
+    const isFreshOpen = !wasActiveRef.current;
+    wasActiveRef.current = true;
+    movePreviewToCoords(e.clientX, e.clientY, isFreshOpen);
   };
 
-  const handleTableMouseLeave = () => {
+  const handleContainerLeave = () => {
+    wasActiveRef.current = false;
     setHoveredIndex(null);
   };
 
   return (
     <section
       id="awards"
-      className="relative w-full bg-white py-24 sm:py-32 lg:py-36 overflow-hidden border-b border-black/5"
+      className="relative w-full bg-white py-24 sm:py-32 lg:py-36 overflow-x-clip border-b border-black/5"
     >
       {/* Background Radial Dot Pattern with Center Vignette */}
       <div
@@ -107,13 +148,12 @@ export default function AwardsSection({ awards = [], onSelectAward }) {
           backgroundImage: 'radial-gradient(circle, #151515 1.4px, transparent 2px)',
           backgroundSize: '24px 24px',
           backgroundPosition: 'center center',
-          WebkitMaskImage: 'radial-gradient(ellipse 70% 70% at 50% 50%, #000 35%, transparent 100%)',
           maskImage: 'radial-gradient(ellipse 70% 70% at 50% 50%, #000 35%, transparent 100%)'
         }}
       />
 
       <div className="relative max-w-[1240px] w-full mx-auto px-6 sm:px-8 lg:px-10">
-        {/* Header: Centered Pill & Headline matching Framer */}
+        {/* Header */}
         <div className="flex flex-col items-center text-center max-w-4xl mx-auto mb-16 sm:mb-20">
           <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-[#FF6036] text-white text-xs font-black uppercase tracking-wider mb-6 shadow-sm">
             Certifications
@@ -127,17 +167,26 @@ export default function AwardsSection({ awards = [], onSelectAward }) {
         {/* Interactive Table Container */}
         <div
           ref={tableRef}
-          onMouseLeave={handleTableMouseLeave}
+          onMouseLeave={handleContainerLeave}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget)) {
+              handleContainerLeave();
+            }
+          }}
           className="relative max-w-[1150px] mx-auto"
         >
           {/* Table Header Row (Desktop) */}
-          <div className="hidden md:grid grid-cols-12 py-4 px-6 border-b-2 border-[#151515] text-xs font-bold uppercase tracking-wider text-[#151515] select-none">
+          <div className="hidden md:grid grid-cols-12 py-4 px-6 border-b border-black/25 text-xs font-bold uppercase tracking-wider text-[#151515] select-none">
             <div className="col-span-2">
               <button
                 type="button"
                 onClick={() => setSortOrder((prev) => (prev === 'desc' ? 'asc' : 'desc'))}
-                className="inline-flex items-center gap-1.5 hover:text-[#FF6036] transition-colors uppercase font-bold tracking-wider"
-                title={sortOrder === 'desc' ? 'Newest first (click to sort oldest first)' : 'Oldest first (click to sort newest first)'}
+                className="inline-flex items-center gap-1.5 hover:text-[#FF6036] transition-colors uppercase font-bold tracking-wider cursor-pointer focus-visible:outline-2 focus-visible:outline-[#151515] focus-visible:outline-offset-4"
+                title={
+                  sortOrder === 'desc'
+                    ? 'Newest first (click to sort oldest first)'
+                    : 'Oldest first (click to sort newest first)'
+                }
               >
                 <span>Date</span>
                 {sortOrder === 'desc' ? <ArrowDown size={13} /> : <ArrowUp size={13} />}
@@ -147,30 +196,57 @@ export default function AwardsSection({ awards = [], onSelectAward }) {
             <div className="col-span-3">Issued By</div>
             <div className="col-span-3 flex items-center justify-between">
               <span>Credential / Field</span>
-              <span className="opacity-0">↗</span>
+              <span className="opacity-0" aria-hidden="true">↗</span>
             </div>
           </div>
 
-          {/* Table Rows */}
-          <div className="divide-y divide-black/10">
+          {/* Sharp-Edged Rectangular Table Rows */}
+          <div className="divide-y divide-black/15 border-b border-black/15">
             {awardList.map((item, index) => {
               const isHovered = hoveredIndex === index;
+              const href = item?.id ? `#/certificate/${encodeURIComponent(item.id)}` : '#awards';
+
               return (
-                <div
+                <a
                   key={item.id || index}
-                  onMouseEnter={(e) => handleRowMouseEnter(index, e)}
-                  onMouseMove={(e) => handleRowMouseMove(index, e)}
-                  onClick={() => onSelectAward && onSelectAward(item)}
-                  className={`group relative py-6 px-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-center rounded-[14px] transition-all duration-300 cursor-pointer select-none ${
-                    isHovered
-                      ? 'bg-[#151515] text-white shadow-2xl z-10'
-                      : 'bg-transparent text-[#151515] hover:bg-black/[0.02]'
+                  href={href}
+                  onMouseEnter={(e) => handleRowActivate(index, item, e)}
+                  onMouseMove={(e) => handleRowMouseMove(index, item, e)}
+                  onFocus={(e) => handleRowActivate(index, item, e)}
+                  onClick={(e) => {
+                    if (onSelectAward) {
+                      e.preventDefault();
+                      onSelectAward(item);
+                    }
+                  }}
+                  className={`group relative py-6 px-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-center rounded-none overflow-hidden cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-[-2px] ${
+                    isHovered ? 'focus-visible:outline-white' : 'focus-visible:outline-[#151515]'
                   }`}
                 >
+                  {/* Sharp Straight Black Curtain: Expands & Fades In, Shrinks Seamlessly Down & Fades Out */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 rounded-none bg-[#151515]"
+                    style={{
+                      transformOrigin: '50% 100%',
+                      transform: prefersReducedMotion
+                        ? 'scaleY(1)'
+                        : isHovered
+                          ? 'scaleY(1)'
+                          : 'scaleY(0)',
+                      opacity: isHovered ? 1 : 0,
+                      transition: prefersReducedMotion
+                        ? 'opacity 180ms ease-out'
+                        : isHovered
+                          ? 'transform 340ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease-out'
+                          : 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 340ms ease-out'
+                    }}
+                  />
+
                   {/* Date */}
                   <div
-                    className={`md:col-span-2 font-mono text-sm sm:text-base font-bold transition-colors ${
-                      isHovered ? 'text-white' : 'text-[#626262]'
+                    className={`relative z-10 md:col-span-2 font-mono text-sm sm:text-base font-bold transition-colors ${
+                      isHovered ? 'duration-200 text-white' : 'duration-150 text-[#626262]'
                     }`}
                   >
                     {item.date || item.year}
@@ -178,8 +254,8 @@ export default function AwardsSection({ awards = [], onSelectAward }) {
 
                   {/* Certificate Title */}
                   <div
-                    className={`md:col-span-4 text-lg sm:text-xl lg:text-[22px] font-black transition-colors ${
-                      isHovered ? 'text-white' : 'text-[#151515]'
+                    className={`relative z-10 md:col-span-4 text-lg sm:text-xl lg:text-[22px] font-black transition-colors ${
+                      isHovered ? 'duration-200 text-white' : 'duration-150 text-[#151515]'
                     }`}
                   >
                     {item.recognition}
@@ -187,54 +263,63 @@ export default function AwardsSection({ awards = [], onSelectAward }) {
 
                   {/* Platform / Issuer */}
                   <div
-                    className={`md:col-span-3 text-sm sm:text-base font-semibold transition-colors ${
-                      isHovered ? 'text-white/80' : 'text-[#626262]'
+                    className={`relative z-10 md:col-span-3 text-sm sm:text-base font-semibold transition-colors ${
+                      isHovered ? 'duration-200 text-white/80' : 'duration-150 text-[#626262]'
                     }`}
                   >
                     {item.platform}
                   </div>
 
-                  {/* Credential / Domain & Hover Arrow */}
+                  {/* Credential / Domain & Arrow */}
                   <div
-                    className={`md:col-span-3 flex items-center justify-between text-sm sm:text-base font-bold transition-colors ${
-                      isHovered ? 'text-white' : 'text-[#151515]'
+                    className={`relative z-10 md:col-span-3 flex items-center justify-between text-sm sm:text-base font-bold transition-colors ${
+                      isHovered ? 'duration-200 text-white' : 'duration-150 text-[#151515]'
                     }`}
                   >
                     <span>{item.project}</span>
-                    <div
-                      className={`w-7 h-7 rounded-full flex items-center justify-center transition-all duration-200 flex-shrink-0 ${
+                    <span
+                      className={`w-7 h-7 flex items-center justify-center flex-shrink-0 transition-all ${
                         isHovered
-                          ? 'opacity-100 text-white translate-x-1 -translate-y-1'
-                          : 'opacity-0 text-[#151515]'
+                          ? 'duration-200 opacity-100 text-white translate-x-0.5 -translate-y-0.5'
+                          : 'duration-150 opacity-85 text-[#151515] translate-x-0 translate-y-0'
                       }`}
                     >
                       <ArrowUpRight size={18} />
-                    </div>
+                    </span>
                   </div>
-                </div>
+                </a>
               );
             })}
           </div>
 
-          {/* Floating 3D Certificate Preview Card (Desktop) */}
-          <div
+          {/* Floating Certificate Preview Card (Compositor Transform Spring Tracking) */}
+          <motion.div
+            aria-hidden="true"
             style={{
-              top: `${popupTop}px`,
-              left: popupLeft !== null ? `${popupLeft}px` : undefined,
-              right: popupLeft === null ? '16px' : undefined,
-              opacity: activeAward ? 1 : 0,
-              transform: activeAward
-                ? 'scale(1) translateX(0) rotate(0deg)'
-                : 'scale(0.92) translateX(12px) rotate(2deg)',
-              transition:
-                'top 260ms cubic-bezier(0.22, 1, 0.36, 1), left 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1)',
-              pointerEvents: 'none'
+              x: cardX,
+              y: cardY,
+              width: `${CARD_WIDTH}px`
             }}
-            className="hidden lg:flex absolute w-[310px] z-30 flex-col bg-[#151515] border border-white/10 rounded-[20px] p-4 shadow-2xl overflow-hidden"
+            initial={false}
+            animate={
+              activeAward
+                ? {
+                    opacity: 1,
+                    scale: 1
+                  }
+                : {
+                    opacity: 0,
+                    scale: prefersReducedMotion ? 1 : 0.94
+                  }
+            }
+            transition={{
+              duration: activeAward ? 0.24 : 0.3,
+              ease: CARD_EASE
+            }}
+            className="hidden lg:flex pointer-events-none absolute top-0 left-0 z-30 flex-col bg-[#151515] border border-white/10 rounded-xl p-4 shadow-[0_24px_60px_rgba(0,0,0,0.45)] overflow-hidden will-change-transform"
           >
             {/* Subtle Dark Dot Grid Inside Preview Card */}
             <div
-              aria-hidden="true"
               className="absolute inset-0 pointer-events-none opacity-45"
               style={{
                 backgroundImage:
@@ -243,52 +328,49 @@ export default function AwardsSection({ awards = [], onSelectAward }) {
               }}
             />
 
-            {/* Top 3D Perspective Certificate Artwork */}
-            <div className="relative z-10 w-full aspect-[1.42/1] rounded-[14px] overflow-hidden bg-black/50 flex items-center justify-center p-2.5 shadow-inner">
-              {activeAward && (
+            {/* Top Certificate Artwork Container with Smooth Cross-Fade */}
+            <div className="relative z-10 w-full aspect-[1.42/1] overflow-hidden bg-black/50 flex items-center justify-center p-2 shadow-inner">
+              {previewAward && (
                 <span className="absolute top-2 left-2 z-20 px-2.5 py-0.5 rounded-full bg-[#FF6036] text-white text-[10px] font-black tracking-wider shadow">
-                  {activeAward.year}
+                  {previewAward.year}
                 </span>
               )}
-              <div
-                style={{
-                  perspective: '900px',
-                  width: '100%',
-                  height: '100%'
-                }}
-                className="flex items-center justify-center"
-              >
-                {activeAward && (
-                  <div
-                    style={{
-                      transform: 'rotateY(-6deg) rotateX(4deg) scale(0.96)',
-                      transformStyle: 'preserve-3d'
-                    }}
-                    className="relative w-full h-full rounded-[10px] overflow-hidden shadow-2xl border border-white/15 transition-transform duration-500 bg-white flex items-center justify-center"
-                  >
-                    <img
-                      src={activeAward.image}
-                      alt={activeAward.recognition}
-                      className="w-full h-full object-contain block"
-                    />
-                  </div>
-                )}
+
+              <div className="relative w-full h-full">
+                <AnimatePresence mode="sync" initial={false}>
+                  {previewAward && (
+                    <motion.div
+                      key={previewAward.id || previewAward.image}
+                      initial={{ opacity: 0, scale: prefersReducedMotion ? 1 : 1.03 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: prefersReducedMotion ? 1 : 0.98 }}
+                      transition={{ duration: 0.22, ease: CARD_EASE }}
+                      className="absolute inset-0 bg-white shadow-xl border border-white/15 flex items-center justify-center overflow-hidden"
+                    >
+                      <img
+                        src={previewAward.image}
+                        alt=""
+                        className="w-full h-full object-contain block"
+                      />
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             </div>
 
             {/* Bottom Laurel Wreath & Certificate Metadata */}
             <div className="relative z-10 pt-3 pb-1 flex flex-col items-center text-center">
-              <LaurelWreath text={activeAward?.badgeText || 'CERTIFIED'} color="#FF6036" />
+              <LaurelWreath text={previewAward?.badgeText || 'CERTIFIED'} color="#FF6036" />
 
               <h4 className="text-sm font-bold text-white mt-1 leading-tight line-clamp-1">
-                {activeAward?.recognition}
+                {previewAward?.recognition}
               </h4>
 
               <p className="text-[10px] font-semibold uppercase tracking-widest text-white/60 mt-0.5 line-clamp-1">
-                {activeAward?.platform} · {activeAward?.date || activeAward?.year}
+                {previewAward?.platform} · {previewAward?.date || previewAward?.year}
               </p>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

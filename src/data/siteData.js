@@ -412,6 +412,26 @@ export const siteData = {
 
   awards: [
     {
+      id: "cert-ey-microsoft-ai-skills",
+      date: "Nov 2026",
+      year: "2026",
+      sortDate: "2026-11-27",
+      recognition: "AI Skills Passport",
+      platform: "Microsoft & EY",
+      project: "AI · Tech · Employability",
+      badgeText: "CERTIFIED",
+      subtitle: "Completed the AI Skills Passport course offered jointly by EY and Microsoft covering AI fundamentals, technology, business & sustainability.",
+      description: "Issued in November 2026 to Aditi Gavasane by EY and Microsoft upon completing the AI Skills Passport course, encompassing both general AI modules and specialized employability sections covering Technology, Sustainability, and Business & Entrepreneurship.",
+      metrics: [
+        { value: "Nov 2026", label: "Issue Date" },
+        { value: "EY & Microsoft", label: "Joint Issuers" },
+        { value: "Verified", label: "AI Skills Passport" }
+      ],
+      tags: ["AI Skills Passport", "Microsoft", "EY", "Artificial Intelligence", "Technology"],
+      image: "/images/certificates/ey-microsoft-ai-skills-passport.png",
+      fileUrl: "/Certificates/Screenshot%202026-11-27%20133428.png"
+    },
+    {
       id: "cert-codechef-ml",
       date: "Oct 11, 2026",
       year: "2026",

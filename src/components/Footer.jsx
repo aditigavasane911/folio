@@ -211,7 +211,7 @@ export default function Footer({
         </div>
 
         {/* Bottom Bar: Copyright */}
-        <div className="py-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-center gap-4 text-xs text-white/50 text-center">
+        <div className="pt-8 pb-14 sm:pb-16 border-t border-white/5 flex flex-col sm:flex-row items-center justify-center gap-4 text-xs text-white/50 text-center">
           <p>© 2026 {wordmark || brand}. All rights reserved.</p>
         </div>
       </div>
