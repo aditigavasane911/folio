@@ -4,7 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 export default function ProjectsSection({ projects = [], onSelectProject }) {
   const containerRef = useRef(null);
   const [inView, setInView] = useState(false);
-  const [activeTab, setActiveTab] = useState('featured'); // 'featured' (3 cards) or 'all' (4 cards)
+  const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -72,7 +72,7 @@ export default function ProjectsSection({ projects = [], onSelectProject }) {
 
   const allProjects = projects && projects.length > 0 ? projects : defaultProjects;
   // If 'featured', show the top 3 cards to perfectly match the 3-column Framer layout in the recording
-  const displayProjects = activeTab === 'featured' ? allProjects.slice(0, 3) : allProjects;
+  const displayProjects = showAll ? allProjects : allProjects.slice(0, 3);
 
   return (
     <section
@@ -104,48 +104,12 @@ export default function ProjectsSection({ projects = [], onSelectProject }) {
           >
             Projects engineered for scale,<br className="hidden sm:block" /> built with craft.
           </h2>
-
-          {/* Optional Filter Pills if more than 3 projects available */}
-          {allProjects.length > 3 && (
-            <div
-              style={{
-                opacity: inView ? 1 : 0,
-                transform: inView ? 'translateY(0)' : 'translateY(16px)',
-                transition: 'opacity 0.6s cubic-bezier(0.5, 1, 0.89, 1) 0.25s, transform 0.6s cubic-bezier(0.5, 1, 0.89, 1) 0.25s'
-              }}
-              className="inline-flex items-center gap-1.5 p-1 rounded-full bg-[#151515]/5 border border-black/5 mt-6"
-            >
-              <button
-                type="button"
-                onClick={() => setActiveTab('featured')}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                  activeTab === 'featured'
-                    ? 'bg-white text-[#151515] shadow-sm'
-                    : 'text-[#737373] hover:text-[#151515]'
-                }`}
-              >
-                Featured (3)
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveTab('all')}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                  activeTab === 'all'
-                    ? 'bg-white text-[#151515] shadow-sm'
-                    : 'text-[#737373] hover:text-[#151515]'
-                }`}
-              >
-                All Projects ({allProjects.length})
-              </button>
-            </div>
-          )}
         </div>
 
         {/* Responsive Grid matching the Framer Agenciex card layout */}
         <div
-          className={`grid grid-cols-1 md:grid-cols-2 ${
-            displayProjects.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2 xl:grid-cols-4'
-          } gap-6 sm:gap-8 justify-items-center`}
+          id="projects-grid"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 justify-items-center"
         >
           {displayProjects.map((project, index) => {
             // Framer exact stagger: 300ms, 600ms, 900ms, 1200ms
@@ -215,15 +179,26 @@ export default function ProjectsSection({ projects = [], onSelectProject }) {
           })}
         </div>
 
-        {/* Section Footer: Prompt matching Framer Agenciex */}
+        {/* Section Footer: Toggle Button & Prompt matching Framer Agenciex */}
         <div
           style={{
             opacity: inView ? 1 : 0,
             transform: inView ? 'translateY(0)' : 'translateY(20px)',
             transition: 'opacity 0.6s cubic-bezier(0.5, 1, 0.89, 1) 1000ms, transform 0.6s cubic-bezier(0.5, 1, 0.89, 1) 1000ms'
           }}
-          className="flex justify-center text-center mt-14 sm:mt-18"
+          className="flex flex-col items-center gap-8 text-center mt-14 sm:mt-18"
         >
+          {allProjects.length > 3 && (
+            <button
+              type="button"
+              aria-expanded={showAll}
+              aria-controls="projects-grid"
+              onClick={() => setShowAll((prev) => !prev)}
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#151515] hover:bg-[#FF6036] text-white text-sm font-bold transition-colors shadow-sm cursor-pointer"
+            >
+              <span>{showAll ? 'Show Less' : 'View More Projects'}</span>
+            </button>
+          )}
           <p className="text-base sm:text-lg text-[#151515] font-normal">
             Interested in engineering or AI collaborations?{' '}
             <a

@@ -1,0 +1,49 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="720" rx="28" fill="#131915"/>
+  <defs>
+    <pattern id="dot-plant-care" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.4" fill="rgba(74,222,128,0.2)"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="720" rx="28" fill="url(#dot-plant-care)"/>
+
+  <rect x="72" y="64" width="236" height="36" rx="18" fill="#FF6036"/>
+  <text x="190" y="87" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" letter-spacing="1.5">SMART BOTANICAL AI</text>
+
+  <text x="72" y="160" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="900" letter-spacing="-1.5">Plant Care</text>
+  <text x="72" y="206" fill="rgba(255,255,255,0.68)" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500">Leaf Disease Detection, Care Schedules &amp; Automated Watering Reminders</text>
+
+  <rect x="72" y="264" width="336" height="320" rx="22" fill="#1D2620" stroke="rgba(255,255,255,0.1)"/>
+  <rect x="98" y="294" width="44" height="44" rx="12" fill="rgba(74,222,128,0.16)"/>
+  <path d="M128 306C116 306 110 314 110 326C122 326 128 318 128 306Z" stroke="#4ADE80" stroke-width="2.2" fill="none"/>
+  <line x1="110" y1="326" x2="122" y2="314" stroke="#4ADE80" stroke-width="2"/>
+  <text x="98" y="376" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800">Leaf Diagnostics</text>
+  <text x="98" y="410" fill="rgba(255,255,255,0.62)" font-family="system-ui, -apple-system, sans-serif" font-size="16">On-device vision model scans leaf</text>
+  <text x="98" y="434" fill="rgba(255,255,255,0.62)" font-family="system-ui, -apple-system, sans-serif" font-size="16">photos to classify nutrient stress,</text>
+  <text x="98" y="458" fill="rgba(255,255,255,0.62)" font-family="system-ui, -apple-system, sans-serif" font-size="16">blight, and fungal infections fast.</text>
+  <rect x="98" y="514" width="166" height="34" rx="17" fill="rgba(255,255,255,0.06)"/>
+  <text x="181" y="536" text-anchor="middle" fill="#4ADE80" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">TENSORFLOW LITE</text>
+
+  <rect x="432" y="264" width="336" height="320" rx="22" fill="#1D2620" stroke="rgba(74,222,128,0.35)"/>
+  <rect x="458" y="294" width="44" height="44" rx="12" fill="#FF6036"/>
+  <path d="M480 305C480 305 471 315 471 321C471 326 475 329 480 329C485 329 489 326 489 321C489 315 480 305 480 305Z" stroke="#FFFFFF" stroke-width="2.2" fill="none"/>
+  <text x="458" y="376" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800">Watering Planner</text>
+  <text x="458" y="410" fill="rgba(255,255,255,0.62)" font-family="system-ui, -apple-system, sans-serif" font-size="16">Adaptive moisture and sunlight</text>
+  <text x="458" y="434" fill="rgba(255,255,255,0.62)" font-family="system-ui, -apple-system, sans-serif" font-size="16">schedules adjusted by species</text>
+  <text x="458" y="458" fill="rgba(255,255,255,0.62)" font-family="system-ui, -apple-system, sans-serif" font-size="16">profile and local climate cues.</text>
+  <rect x="458" y="514" width="150" height="34" rx="17" fill="rgba(255,255,255,0.06)"/>
+  <text x="533" y="536" text-anchor="middle" fill="#4ADE80" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">CARE REMINDERS</text>
+
+  <rect x="792" y="264" width="336" height="320" rx="22" fill="#1D2620" stroke="rgba(255,255,255,0.1)"/>
+  <rect x="818" y="294" width="44" height="44" rx="12" fill="rgba(74,222,128,0.16)"/>
+  <path d="M829 324L836 317L842 321L851 310" stroke="#4ADE80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="818" y="376" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800">Growth Journal</text>
+  <text x="818" y="410" fill="rgba(255,255,255,0.62)" font-family="system-ui, -apple-system, sans-serif" font-size="16">Tracks recovery milestones,</text>
+  <text x="818" y="434" fill="rgba(255,255,255,0.62)" font-family="system-ui, -apple-system, sans-serif" font-size="16">treatment logs, and timeline</text>
+  <text x="818" y="458" fill="rgba(255,255,255,0.62)" font-family="system-ui, -apple-system, sans-serif" font-size="16">snapshots synced in Firebase.</text>
+  <rect x="818" y="514" width="166" height="34" rx="17" fill="rgba(255,255,255,0.06)"/>
+  <text x="901" y="536" text-anchor="middle" fill="#4ADE80" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">FLUTTER · FIREBASE</text>
+
+  <line x1="72" y1="628" x2="1128" y2="628" stroke="rgba(255,255,255,0.08)"/>
+  <text x="72" y="666" fill="rgba(255,255,255,0.5)" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" letter-spacing="1.2">FLUTTER · TENSORFLOW LITE · COMPUTER VISION · FIREBASE · PYTHON</text>
+</svg>

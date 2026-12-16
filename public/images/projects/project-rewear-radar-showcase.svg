@@ -1,0 +1,50 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="720" rx="28" fill="#18151B"/>
+  <defs>
+    <pattern id="dot-rewear-radar" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.4" fill="rgba(251,146,60,0.22)"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="720" rx="28" fill="url(#dot-rewear-radar)"/>
+
+  <rect x="72" y="64" width="276" height="36" rx="18" fill="#FF6036"/>
+  <text x="210" y="87" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" letter-spacing="1.5">CIRCULAR FASHION PLATFORM</text>
+
+  <text x="72" y="160" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="900" letter-spacing="-1.5">ReWear Radar</text>
+  <text x="72" y="206" fill="rgba(255,255,255,0.68)" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500">Sustainable Resale Discovery, Smart Price Alerts &amp; Wardrobe Analytics</text>
+
+  <rect x="72" y="264" width="336" height="320" rx="22" fill="#231E28" stroke="rgba(255,255,255,0.1)"/>
+  <rect x="98" y="294" width="44" height="44" rx="12" fill="rgba(255,96,54,0.16)"/>
+  <circle cx="120" cy="316" r="10" stroke="#FF6036" stroke-width="2.2"/>
+  <circle cx="120" cy="316" r="4" fill="#FF6036"/>
+  <text x="98" y="376" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800">Radar Discovery</text>
+  <text x="98" y="410" fill="rgba(255,255,255,0.62)" font-family="system-ui, -apple-system, sans-serif" font-size="16">Surfaces verified pre-owned</text>
+  <text x="98" y="434" fill="rgba(255,255,255,0.62)" font-family="system-ui, -apple-system, sans-serif" font-size="16">garments filtered by fabric, size,</text>
+  <text x="98" y="458" fill="rgba(255,255,255,0.62)" font-family="system-ui, -apple-system, sans-serif" font-size="16">condition grade, and seller trust.</text>
+  <rect x="98" y="514" width="152" height="34" rx="17" fill="rgba(255,255,255,0.06)"/>
+  <text x="174" y="536" text-anchor="middle" fill="#FF8A65" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">SMART FILTERS</text>
+
+  <rect x="432" y="264" width="336" height="320" rx="22" fill="#231E28" stroke="rgba(255,96,54,0.35)"/>
+  <rect x="458" y="294" width="44" height="44" rx="12" fill="#FF6036"/>
+  <path d="M470 318L478 310L486 318" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="478" y1="310" x2="478" y2="326" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="458" y="376" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800">Price Alerts</text>
+  <text x="458" y="410" fill="rgba(255,255,255,0.62)" font-family="system-ui, -apple-system, sans-serif" font-size="16">Monitors resale listings for target</text>
+  <text x="458" y="434" fill="rgba(255,255,255,0.62)" font-family="system-ui, -apple-system, sans-serif" font-size="16">drops and notifies buyers the moment</text>
+  <text x="458" y="458" fill="rgba(255,255,255,0.62)" font-family="system-ui, -apple-system, sans-serif" font-size="16">sustainable matches hit the feed.</text>
+  <rect x="458" y="514" width="150" height="34" rx="17" fill="rgba(255,255,255,0.06)"/>
+  <text x="533" y="536" text-anchor="middle" fill="#FF8A65" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">NODE.JS · CRON</text>
+
+  <rect x="792" y="264" width="336" height="320" rx="22" fill="#231E28" stroke="rgba(255,255,255,0.1)"/>
+  <rect x="818" y="294" width="44" height="44" rx="12" fill="rgba(255,96,54,0.16)"/>
+  <rect x="829" y="308" width="22" height="16" rx="4" stroke="#FF6036" stroke-width="2.2"/>
+  <text x="818" y="376" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800">Impact Ledger</text>
+  <text x="818" y="410" fill="rgba(255,255,255,0.62)" font-family="system-ui, -apple-system, sans-serif" font-size="16">Tracks wardrobe re-use streaks,</text>
+  <text x="818" y="434" fill="rgba(255,255,255,0.62)" font-family="system-ui, -apple-system, sans-serif" font-size="16">estimated water saved, and total</text>
+  <text x="818" y="458" fill="rgba(255,255,255,0.62)" font-family="system-ui, -apple-system, sans-serif" font-size="16">garment lifecycle savings cleanly.</text>
+  <rect x="818" y="514" width="168" height="34" rx="17" fill="rgba(255,255,255,0.06)"/>
+  <text x="902" y="536" text-anchor="middle" fill="#FF8A65" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">REACT · POSTGRES</text>
+
+  <line x1="72" y1="628" x2="1128" y2="628" stroke="rgba(255,255,255,0.08)"/>
+  <text x="72" y="666" fill="rgba(255,255,255,0.5)" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" letter-spacing="1.2">REACT · NODE.JS · POSTGRESQL · REST APIS · SUSTAINABILITY ANALYTICS</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="720" rx="28" fill="#13161E"/>
+  <defs>
+    <pattern id="dot-sign-bridge" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.4" fill="rgba(96,165,250,0.22)"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="720" rx="28" fill="url(#dot-sign-bridge)"/>
+
+  <rect x="72" y="64" width="268" height="36" rx="18" fill="#FF6036"/>
+  <text x="206" y="87" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" letter-spacing="1.5">ASSISTIVE TRANSLATION AI</text>
+
+  <text x="72" y="160" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="900" letter-spacing="-1.5">Sign Bridge</text>
+  <text x="72" y="206" fill="rgba(255,255,255,0.68)" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500">Real-Time Sign Language Recognition to Accessible Text &amp; Speech</text>
+
+  <rect x="72" y="264" width="336" height="320" rx="22" fill="#1C2230" stroke="rgba(255,255,255,0.1)"/>
+  <rect x="98" y="294" width="44" height="44" rx="12" fill="rgba(96,165,250,0.16)"/>
+  <rect x="109" y="308" width="16" height="16" rx="4" stroke="#60A5FA" stroke-width="2.2"/>
+  <polygon points="127,312 134,308 134,324 127,320" fill="#60A5FA"/>
+  <text x="98" y="376" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800">Hand Landmarks</text>
+  <text x="98" y="410" fill="rgba(255,255,255,0.62)" font-family="system-ui, -apple-system, sans-serif" font-size="16">Tracks real-time finger keypoints</text>
+  <text x="98" y="434" fill="rgba(255,255,255,0.62)" font-family="system-ui, -apple-system, sans-serif" font-size="16">and gesture trajectories from live</text>
+  <text x="98" y="458" fill="rgba(255,255,255,0.62)" font-family="system-ui, -apple-system, sans-serif" font-size="16">webcam frames with low latency.</text>
+  <rect x="98" y="514" width="166" height="34" rx="17" fill="rgba(255,255,255,0.06)"/>
+  <text x="181" y="536" text-anchor="middle" fill="#60A5FA" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">OPENCV · MEDIAPIPE</text>
+
+  <rect x="432" y="264" width="336" height="320" rx="22" fill="#1C2230" stroke="rgba(96,165,250,0.35)"/>
+  <rect x="458" y="294" width="44" height="44" rx="12" fill="#FF6036"/>
+  <path d="M469 314H491M469 320H485" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="458" y="376" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800">Text &amp; Speech</text>
+  <text x="458" y="410" fill="rgba(255,255,255,0.62)" font-family="system-ui, -apple-system, sans-serif" font-size="16">Converts recognized sign sequences</text>
+  <text x="458" y="434" fill="rgba(255,255,255,0.62)" font-family="system-ui, -apple-system, sans-serif" font-size="16">into crisp live captions and clear</text>
+  <text x="458" y="458" fill="rgba(255,255,255,0.62)" font-family="system-ui, -apple-system, sans-serif" font-size="16">synthesized speech output instantly.</text>
+  <rect x="458" y="514" width="152" height="34" rx="17" fill="rgba(255,255,255,0.06)"/>
+  <text x="534" y="536" text-anchor="middle" fill="#60A5FA" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">LIVE CAPTIONS</text>
+
+  <rect x="792" y="264" width="336" height="320" rx="22" fill="#1C2230" stroke="rgba(255,255,255,0.1)"/>
+  <rect x="818" y="294" width="44" height="44" rx="12" fill="rgba(96,165,250,0.16)"/>
+  <path d="M830 316L838 308M830 316L838 324M850 316L842 308M850 316L842 324" stroke="#60A5FA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="818" y="376" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800">Two-Way Stream</text>
+  <text x="818" y="410" fill="rgba(255,255,255,0.62)" font-family="system-ui, -apple-system, sans-serif" font-size="16">WebSocket sessions relay messages</text>
+  <text x="818" y="434" fill="rgba(255,255,255,0.62)" font-family="system-ui, -apple-system, sans-serif" font-size="16">between signers and listeners for</text>
+  <text x="818" y="458" fill="rgba(255,255,255,0.62)" font-family="system-ui, -apple-system, sans-serif" font-size="16">inclusive conversations anywhere.</text>
+  <rect x="818" y="514" width="166" height="34" rx="17" fill="rgba(255,255,255,0.06)"/>
+  <text x="901" y="536" text-anchor="middle" fill="#60A5FA" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">PYTHON · WEBSOCKETS</text>
+
+  <line x1="72" y1="628" x2="1128" y2="628" stroke="rgba(255,255,255,0.08)"/>
+  <text x="72" y="666" fill="rgba(255,255,255,0.5)" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" letter-spacing="1.2">PYTHON · OPENCV · MEDIAPIPE · WEBSOCKETS · SPEECH SYNTHESIS · ACCESSIBILITY</text>
+</svg>

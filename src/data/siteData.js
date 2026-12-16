@@ -319,6 +319,110 @@ export const siteData = {
         { value: "Kafka + Redis", label: "Real-Time Feeds & State" },
         { value: "RAG + OSM", label: "AI Chatbox & Live Maps" }
       ]
+    },
+    {
+      id: "nexus-mind",
+      title: "Nexus Mind",
+      category: "AI & Knowledge Systems",
+      year: "2026",
+      badgeText: "AI KNOWLEDGE WORKSPACE",
+      subtitle: "Semantic RAG workspace connecting notes, documents, and interactive knowledge graphs with fast vector retrieval.",
+      image: "/images/projects/project-nexus-mind-showcase.svg",
+      shapeImage: "/images/shapes/shape-torus.png",
+      description: "AI-powered knowledge workspace organizing notes, semantic RAG search, and mind-map insights with React, FastAPI, Python & vector DBs.",
+      fullDescription: "Placeholder overview for Nexus Mind — an AI-assisted knowledge workspace designed to link personal notes, PDFs, and research snippets into explorable concept graphs with semantic RAG retrieval, structured summaries, and study synthesis workflows built with React, FastAPI, Python, and vector databases.",
+      client: "AI Productivity & Retrieval Engineering",
+      services: [
+        "React",
+        "FastAPI",
+        "Python",
+        "RAG Pipelines",
+        "Vector Databases",
+        "Knowledge Graphs"
+      ],
+      metrics: [
+        { value: "RAG Search", label: "Semantic Q&A Engine" },
+        { value: "Graph View", label: "Connected Note Clusters" },
+        { value: "FastAPI + Py", label: "Low-Latency Backend" }
+      ]
+    },
+    {
+      id: "plant-care",
+      title: "Plant Care",
+      category: "Computer Vision & Mobile",
+      year: "2026",
+      badgeText: "SMART BOTANICAL AI",
+      subtitle: "Mobile botanical companion combining on-device leaf disease diagnostics, adaptive watering plans, and recovery logs.",
+      image: "/images/projects/project-plant-care-showcase.svg",
+      shapeImage: "/images/shapes/shape-cross.png",
+      description: "Smart plant health assistant with leaf disease detection, care schedules, and watering alerts using Flutter, TensorFlow Lite & Firebase.",
+      fullDescription: "Placeholder overview for Plant Care — a cross-platform mobile assistant helping growers diagnose leaf stress and plant diseases via on-device TensorFlow Lite vision models, receive species-aware watering and sunlight reminders, and track growth milestones synced cleanly with Firebase.",
+      client: "Applied Vision & Smart Gardening",
+      services: [
+        "Flutter",
+        "TensorFlow Lite",
+        "Computer Vision",
+        "Firebase",
+        "Python",
+        "Push Notifications"
+      ],
+      metrics: [
+        { value: "On-Device", label: "Leaf Scan Inference" },
+        { value: "Smart Alerts", label: "Adaptive Care Schedules" },
+        { value: "Flutter + FB", label: "Synced Growth Logs" }
+      ]
+    },
+    {
+      id: "rewear-radar",
+      title: "ReWear Radar",
+      category: "Full-Stack & Sustainability",
+      year: "2025",
+      badgeText: "CIRCULAR FASHION PLATFORM",
+      subtitle: "Circular apparel discovery platform with smart resale filters, price-drop alerts, and wardrobe reuse analytics.",
+      image: "/images/projects/project-rewear-radar-showcase.svg",
+      shapeImage: "/images/shapes/shape-star.png",
+      description: "Sustainable apparel discovery and resale tracker featuring smart price alerts, wardrobe insights, React, Node.js & PostgreSQL.",
+      fullDescription: "Placeholder overview for ReWear Radar — a full-stack sustainable fashion platform that surfaces pre-owned garments by fabric, fit, and condition, tracks listing price drops automatically with scheduled Node.js alerts, and visualizes personal garment reuse impact in PostgreSQL.",
+      client: "Sustainable Commerce & Full-Stack",
+      services: [
+        "React",
+        "Node.js",
+        "PostgreSQL",
+        "REST APIs",
+        "Price Alerts",
+        "Analytics"
+      ],
+      metrics: [
+        { value: "Smart Radar", label: "Curated Resale Discovery" },
+        { value: "Auto Alerts", label: "Target Price Tracking" },
+        { value: "Impact Stats", label: "Reuse Lifecycle Metrics" }
+      ]
+    },
+    {
+      id: "sign-bridge",
+      title: "Sign Bridge",
+      category: "Accessibility & AI",
+      year: "2025",
+      badgeText: "ASSISTIVE TRANSLATION AI",
+      subtitle: "Two-way sign language recognition translating hand gestures into real-time captions and synthesized speech.",
+      image: "/images/projects/project-sign-bridge-showcase.svg",
+      shapeImage: "/images/shapes/shape-torus.png",
+      description: "Real-time sign language to text and speech bridge built for accessible communication with Python, OpenCV, MediaPipe & WebSockets.",
+      fullDescription: "Placeholder overview for Sign Bridge — an accessibility-focused communication bridge tracking live hand landmarks via OpenCV and MediaPipe, translating recognized gesture sequences into crisp captions and synthesized speech, and relaying two-way sessions over WebSockets.",
+      client: "Assistive Technology & Computer Vision",
+      services: [
+        "Python",
+        "OpenCV",
+        "MediaPipe",
+        "WebSockets",
+        "Speech Synthesis",
+        "Accessibility"
+      ],
+      metrics: [
+        { value: "Real-Time", label: "Hand Landmark Tracking" },
+        { value: "Text + Voice", label: "Dual Caption Output" },
+        { value: "Two-Way", label: "Live WebSocket Bridge" }
+      ]
     }
   ],
 
