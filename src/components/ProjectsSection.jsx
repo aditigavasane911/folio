@@ -5,6 +5,7 @@ export default function ProjectsSection({ projects = [], onSelectProject }) {
   const containerRef = useRef(null);
   const [inView, setInView] = useState(false);
   const [showAll, setShowAll] = useState(false);
+  const [extraVisible, setExtraVisible] = useState(false);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -22,6 +23,26 @@ export default function ProjectsSection({ projects = [], onSelectProject }) {
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (!showAll) {
+      setExtraVisible(false);
+      return;
+    }
+
+    let raf1 = 0;
+    let raf2 = 0;
+    raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => {
+        setExtraVisible(true);
+      });
+    });
+
+    return () => {
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+    };
+  }, [showAll]);
 
   const defaultProjects = [
     {
@@ -112,16 +133,18 @@ export default function ProjectsSection({ projects = [], onSelectProject }) {
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 justify-items-center"
         >
           {displayProjects.map((project, index) => {
-            // Framer exact stagger: 300ms, 600ms, 900ms, 1200ms
-            const delayMs = 300 * (index + 1);
+            const isExtraCard = index >= 3;
+            const isVisible = isExtraCard ? inView && extraVisible : inView;
+            // Framer exact stagger: 300ms, 600ms, 900ms, 1200ms (replayed cleanly on View More)
+            const delayMs = 300 * ((isExtraCard ? index - 3 : index) + 1);
 
             return (
               <div
                 key={project.id || project.title}
                 onClick={() => onSelectProject && onSelectProject(project)}
                 style={{
-                  opacity: inView ? 1 : 0,
-                  transform: inView ? 'translateY(0)' : 'translateY(20px)',
+                  opacity: isVisible ? 1 : 0,
+                  transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
                   transition: `opacity 0.6s cubic-bezier(0.5, 1, 0.89, 1) ${delayMs}ms, transform 0.6s cubic-bezier(0.5, 1, 0.89, 1) ${delayMs}ms`,
                   background: 'linear-gradient(0deg, rgba(254, 243, 240, 0.5) 0%, #FFF6F3 100%)'
                 }}

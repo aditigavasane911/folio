@@ -40,7 +40,7 @@ export const siteData = {
     { label: "Projects", href: "#projects" },
     { label: "Tools", href: "#tools" },
     { label: "Certificates", href: "#awards" },
-    { label: "Profile", href: "#testimonials" },
+    { label: "Services", href: "#services" },
     { label: "Contact", href: "#contact" }
   ],
 
@@ -696,51 +696,30 @@ export const siteData = {
     ]
   },
 
-  testimonials: [
+  servicesProvided: [
     {
       id: "01",
-      category: "Programming Languages & Core CS",
-      title: "Polyglot Software & Systems Foundations",
-      quote: "Building low-latency applications and algorithmic solutions across strongly-typed systems languages, web ecosystems, and cross-platform mobile stacks.",
-      items: ["Python", "Java", "JavaScript", "TypeScript", "C / C++", "Go (learning)", "DSA", "OOP", "OS & Networks", "System Design"],
-      author: "Core Languages & Fundamentals",
-      role: "Problem solving, data structures, concurrency & API design"
+      category: "Web Design & Production Websites",
+      title: "Business Websites & Custom Portals",
+      description: "Designing and launching fast, mobile-responsive company websites, service landing pages, and brand portals built for clarity and direct client inquiries.",
+      items: ["Custom UI Architecture", "React & Tailwind CSS", "Responsive Layouts", "Production Launch"],
+      deliverableNote: "Includes Softtech Solutions & Trainings"
     },
     {
       id: "02",
-      category: "Backend, APIs & Messaging",
-      title: "Production REST APIs & Distributed Streams",
-      quote: "Architecting request-validated REST services, role-based auth flows, and real-time event buses with Kafka and Redis across SQL & NoSQL datastores.",
-      items: ["Node.js", "Express.js", "Django", "FastAPI", "REST APIs", "MySQL", "PostgreSQL", "MongoDB", "Supabase", "Firebase", "Redis", "Kafka"],
-      author: "Backend & Data Infrastructure",
-      role: "Unified service architectures & database optimization"
+      category: "Full-Stack Web & Mobile Systems",
+      title: "End-to-End Applications & REST APIs",
+      description: "Engineering full-stack web platforms and cross-platform Flutter apps supported by clean REST APIs, authentication, and SQL/NoSQL databases.",
+      items: ["React & Flutter", "Node.js & FastAPI", "PostgreSQL · MySQL · MongoDB", "API Integration"],
+      deliverableNote: "Unified web & mobile delivery"
     },
     {
       id: "03",
-      category: "AI-Native Workflow & Cloud",
-      title: "RAG Pipelines, LLMs & Agentic Automation",
-      quote: "Translating enterprise bottlenecks into automated AI copilots using vector search, multi-agent delegation patterns, n8n workflows, and Google Cloud.",
-      items: ["RAG Pipelines", "LLM APIs", "Vector Databases", "n8n Automation", "Prompt Engineering", "Multi-Agent ADK", "Google Cloud Platform"],
-      author: "AI Engineering & Automation",
-      role: "Applied LLM orchestration & workflow engineering"
-    },
-    {
-      id: "04",
-      category: "National Hackathons & Leadership",
-      title: "Smart India Hackathon Finalist & Google Ambassador",
-      quote: "Recognized nationally at SIH 2025 Grand Finale (MoE Innovation Cell & AICTE), SIH Internal 2026 (2nd Runner Up), and selected as Google Student Ambassador 2026.",
-      items: ["SIH 2025 Grand Finalist", "SIH Internal 2026 · 2nd Runner Up", "Google Student Ambassador ’26", "SoftTech AI & SWE Intern"],
-      author: "Honors & Campus Leadership",
-      role: "Ministry of Education · AICTE · Google Community · SVERI"
-    },
-    {
-      id: "05",
-      category: "Education & Multilingual Communication",
-      title: "B.Tech in Computer Science · 9.2 GPA",
-      quote: "Final-year undergraduate at SVERI’s College of Engineering, Pandharpur (2023–2027), collaborating smoothly across diverse teams in 5 languages.",
-      items: ["9.2 GPA", "B.Tech CSE (’23–’27)", "English", "Hindi", "Marathi", "Kannada", "French", "Docker", "Linux CLI", "Postman"],
-      author: "Aditi Anil Gavasane",
-      role: "SVERI’s College of Engineering, Pandharpur · Akluj, India"
+      category: "Applied AI & Automation",
+      title: "AI Copilots, RAG & n8n Workflows",
+      description: "Building practical LLM assistants, semantic RAG search over vector databases, and automated n8n pipelines that eliminate repetitive manual workflows.",
+      items: ["LLM & RAG Pipelines", "Vector Databases", "n8n Automation", "Cloud-Ready Backends"],
+      deliverableNote: "Real-world workflow automation"
     }
   ],
 

@@ -179,8 +179,8 @@ export default function App() {
       {/* Dual Contrasting Marquees (Orange & Charcoal Bands) */}
       <MovingMarquees marquees={siteData.marquees} />
 
-      {/* Testimonials Slider */}
-      <TestimonialsSection testimonials={siteData.testimonials} />
+      {/* Services Provided & SoftTech Client Showcase */}
+      <TestimonialsSection services={siteData.servicesProvided} />
         </>
       )}
 
