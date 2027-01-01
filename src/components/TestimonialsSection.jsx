@@ -19,58 +19,67 @@ export default function TestimonialsSection({ services = [] }) {
   return (
     <section
       id="services"
-      className="relative w-full bg-[#151515] text-white py-24 sm:py-32 overflow-x-clip border-b border-white/10"
+      className="relative w-full bg-white text-[#151515] py-24 sm:py-32 overflow-x-clip border-b border-black/10"
     >
-      {/* Background Dot Grid in White */}
-      <div className="absolute inset-0 opacity-10 bg-dot-pattern-white pointer-events-none" />
+      {/* Subtle Light Dot Grid Background matching About & Projects */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none opacity-[0.12]"
+        style={{
+          backgroundImage: 'radial-gradient(circle, #151515 1.3px, transparent 1.6px)',
+          backgroundSize: '24px 24px',
+          backgroundPosition: 'center center',
+          maskImage: 'radial-gradient(ellipse 75% 75% at 50% 50%, #000 35%, transparent 100%)'
+        }}
+      />
 
       <div className="relative max-w-[1920px] w-full mx-auto px-6 sm:px-10 lg:px-16">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 sm:mb-16">
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/10 shadow-sm text-xs font-bold uppercase tracking-wider text-white mb-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F7F7F7] border border-black/10 shadow-sm text-xs font-bold uppercase tracking-wider text-[#151515] mb-4">
               <span className="w-2 h-2 rounded-full bg-[#FF6036]" />
               <span>Services &amp; Client Work</span>
             </div>
-            <h2 className="text-4xl sm:text-6xl font-black tracking-tight text-white">
+            <h2 className="text-4xl sm:text-6xl font-black tracking-tight text-[#151515]">
               Services I <span className="text-[#FF6036]">provided.</span>
             </h2>
           </div>
 
-          <div className="inline-flex items-center gap-2.5 bg-white/5 border border-white/10 px-5 py-3 rounded-full w-fit">
+          <div className="inline-flex items-center gap-2.5 bg-[#F7F7F7] border border-black/10 px-5 py-3 rounded-full w-fit">
             <Layers size={18} className="text-[#FF6036]" />
-            <span className="text-sm font-bold text-white">Websites</span>
-            <span className="text-sm font-semibold text-white/60">· AI Workflows · Full-Stack</span>
+            <span className="text-sm font-bold text-[#151515]">Websites</span>
+            <span className="text-sm font-semibold text-[#525252]">· AI Workflows · Full-Stack</span>
           </div>
         </div>
 
-        {/* Featured Website Showcase Card: SoftTech Solutions Website Built by Aditi */}
+        {/* Featured Website Showcase Card (Light Warm Editorial Theme) */}
         <a
           href={SOFTTECH_SITE_URL}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Visit the SoftTech Solutions and Trainings website built by Aditi"
-          className="group block bg-[#232323] border border-white/10 hover:border-[#FF6036]/55 rounded-3xl p-7 sm:p-11 lg:p-14 relative overflow-x-clip shadow-2xl mb-8 sm:mb-10 transition-all duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
+          className="group block bg-[#FFF6F3] border border-[#FFDDD4] hover:border-[#FF6036]/55 rounded-3xl p-7 sm:p-11 lg:p-14 relative overflow-x-clip shadow-[0_12px_40px_rgba(0,0,0,0.05)] hover:shadow-[0_24px_60px_rgba(0,0,0,0.09)] mb-8 sm:mb-10 transition-all duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-[#151515] focus-visible:outline-offset-4"
         >
-          {/* Subtle Orange Glow Accent */}
+          {/* Subtle Warm Orange Glow */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 bg-[#FF6036]/15 rounded-full blur-3xl"
+            className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 bg-[#FF6036]/10 rounded-full blur-3xl"
           />
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Details Column */}
             <div className="lg:col-span-7 flex flex-col min-w-0">
-              <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#FF6036] mb-4">
+              <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#C83D18] mb-4">
                 <Sparkles size={15} />
                 <span>Website Built · Client Project</span>
               </div>
 
-              <h3 className="text-2xl sm:text-4xl lg:text-[40px] font-black tracking-tight text-white mb-4 leading-tight group-hover:text-[#FF6036] transition-colors">
+              <h3 className="text-2xl sm:text-4xl lg:text-[40px] font-black tracking-tight text-[#151515] mb-4 leading-tight group-hover:text-[#FF6036] transition-colors">
                 Softtech Solutions &amp; Trainings Website
               </h3>
 
-              <p className="text-base sm:text-lg lg:text-xl font-medium leading-relaxed text-white/80 mb-7 max-w-3xl">
+              <p className="text-base sm:text-lg lg:text-xl font-medium leading-relaxed text-[#525252] mb-7 max-w-3xl">
                 Designed and developed the live official website for Softtech Solutions and Trainings (Pune) — showcasing IT training programs in Java, MERN, Python, and Cloud, campus workshops, student achievements, and placement support across 1,200+ trained students.
               </p>
 
@@ -78,14 +87,14 @@ export default function TestimonialsSection({ services = [] }) {
                 {SOFTTECH_TAGS.map((tag) => (
                   <span
                     key={tag}
-                    className="px-4 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-xs sm:text-sm font-semibold text-white/85"
+                    className="px-4 py-1.5 rounded-full bg-white border border-[#FFDDD4] text-xs sm:text-sm font-semibold text-[#151515] shadow-[0_2px_8px_rgba(0,0,0,0.03)]"
                   >
                     {tag}
                   </span>
                 ))}
               </div>
 
-              <div className="flex flex-wrap items-center gap-4 pt-6 border-t border-white/10">
+              <div className="flex flex-wrap items-center gap-4 pt-6 border-t border-[#FFDDD4]">
                 <span className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FF6036] group-hover:bg-[#e04a22] text-white text-sm font-bold transition-colors shadow-sm">
                   <Globe size={16} />
                   <span>Visit Live Website</span>
@@ -94,30 +103,30 @@ export default function TestimonialsSection({ services = [] }) {
                     className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   />
                 </span>
-                <span className="text-xs sm:text-sm font-mono text-white/60 break-all">
+                <span className="text-xs sm:text-sm font-mono text-[#525252] break-all">
                   softtechsolutionsandtraining.com
                 </span>
               </div>
             </div>
 
-            {/* Right Visual Website Frame Column */}
+            {/* Right Visual Website Frame Column (Light Browser Mockup) */}
             <div className="lg:col-span-5 min-w-0">
-              <div className="rounded-2xl bg-[#16161A] border border-white/15 overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.45)] group-hover:border-white/25 transition-colors">
-                {/* Browser Address Header */}
-                <div className="flex items-center justify-between gap-3 px-4 py-3 bg-[#1C1C21] border-b border-white/10">
+              <div className="rounded-2xl bg-white border border-black/10 overflow-hidden shadow-[0_18px_45px_rgba(0,0,0,0.08)] group-hover:border-[#FF6036]/40 transition-colors">
+                {/* Light Browser Address Header */}
+                <div className="flex items-center justify-between gap-3 px-4 py-3 bg-[#F7F7F7] border-b border-black/8">
                   <div className="flex items-center gap-1.5" aria-hidden="true">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]/85" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]/85" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]/85" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
                   </div>
-                  <div className="flex-1 min-w-0 px-3 py-1 rounded-full bg-black/35 border border-white/10 text-[11px] font-mono text-white/70 truncate text-center">
+                  <div className="flex-1 min-w-0 px-3 py-1 rounded-full bg-white border border-black/10 text-[11px] font-mono text-[#525252] truncate text-center">
                     softtechsolutionsandtraining.com
                   </div>
                   <ArrowUpRight size={14} className="text-[#FF6036] shrink-0" />
                 </div>
 
                 {/* Live Site Snapshot Content */}
-                <div className="p-6 sm:p-7 bg-gradient-to-br from-[#FFFFFF] to-[#FFF6F3] text-[#151515]">
+                <div className="p-6 sm:p-7 bg-gradient-to-br from-white to-[#FFF6F3] text-[#151515]">
                   <div className="flex items-center gap-4 mb-5">
                     <div className="w-16 h-16 aspect-square rounded-2xl bg-white border border-black/10 p-1.5 shadow-sm shrink-0">
                       <img
@@ -157,29 +166,29 @@ export default function TestimonialsSection({ services = [] }) {
           </div>
         </a>
 
-        {/* Services Provided Grid */}
+        {/* Services Provided Cards Grid (White Theme) */}
         {Array.isArray(services) && services.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
             {services.map((service) => (
               <div
                 key={service.id || service.title}
-                className="bg-[#1D1D20] border border-white/10 hover:border-white/20 rounded-3xl p-7 sm:p-9 flex flex-col justify-between transition-colors"
+                className="bg-white border border-black/10 hover:border-[#FF6036]/45 rounded-3xl p-7 sm:p-9 flex flex-col justify-between shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.08)] transition-all duration-300"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-5">
-                    <span className="text-xs font-black uppercase tracking-widest text-[#FF6036]">
+                    <span className="text-xs font-black uppercase tracking-widest text-[#C83D18]">
                       {service.category}
                     </span>
-                    <span className="font-mono text-xs font-bold text-white/40">
+                    <span className="font-mono text-xs font-bold text-[#737373]">
                       {service.id}
                     </span>
                   </div>
 
-                  <h3 className="text-xl sm:text-2xl font-black tracking-tight text-white mb-3 leading-snug">
+                  <h3 className="text-xl sm:text-2xl font-black tracking-tight text-[#151515] mb-3 leading-snug">
                     {service.title}
                   </h3>
 
-                  <p className="text-sm sm:text-base text-white/75 leading-relaxed mb-6">
+                  <p className="text-sm sm:text-base text-[#525252] leading-relaxed mb-6">
                     {service.description}
                   </p>
 
@@ -188,7 +197,7 @@ export default function TestimonialsSection({ services = [] }) {
                       {service.items.map((item) => (
                         <span
                           key={item}
-                          className="px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-xs font-semibold text-white/85"
+                          className="px-3.5 py-1.5 rounded-full bg-[#F7F7F7] border border-black/8 text-xs font-semibold text-[#151515]"
                         >
                           {item}
                         </span>
@@ -198,7 +207,7 @@ export default function TestimonialsSection({ services = [] }) {
                 </div>
 
                 {service.deliverableNote && (
-                  <div className="pt-5 border-t border-white/10 text-xs font-semibold uppercase tracking-wider text-white/55">
+                  <div className="pt-5 border-t border-black/8 text-xs font-semibold uppercase tracking-wider text-[#626262]">
                     {service.deliverableNote}
                   </div>
                 )}
